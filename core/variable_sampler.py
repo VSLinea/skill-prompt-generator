@@ -45,7 +45,7 @@ class SQLiteVariableSampler:
         if row[4]:
             try:
                 keywords = json.loads(row[4])
-            except:
+            except (json.JSONDecodeError, ValueError):
                 pass
 
         return {
@@ -76,7 +76,7 @@ class SQLiteVariableSampler:
             if row[3]:
                 try:
                     possible_values = json.loads(row[3])
-                except:
+                except (json.JSONDecodeError, ValueError):
                     pass
 
             variables.append({
@@ -319,7 +319,7 @@ class DesignVariableSampler:
             if row[3]:
                 try:
                     var_data = json.loads(row[3])
-                except:
+                except (json.JSONDecodeError, ValueError):
                     pass
 
             variables_by_type[var_type].append({

@@ -5,6 +5,7 @@
 Framework Loader and Framework-Driven Prompt Generator
 """
 
+import json
 import yaml
 import os
 from typing import Dict, List, Optional, Any
@@ -513,15 +514,12 @@ class ElementSelector:
             elem_keywords_str = ' '.join(elem_keywords_raw)
         elif isinstance(elem_keywords_raw, str):
             try:
-                import json
                 keywords_list = json.loads(elem_keywords_raw)
                 elem_keywords_str = ' '.join(keywords_list)
-            except:
+            except (json.JSONDecodeError, ValueError):
                 elem_keywords_str = elem_keywords_raw
         else:
             elem_keywords_str = str(elem_keywords_raw)
-
-        # 转为小写便于匹配
         elem_keywords_lower = elem_keywords_str.lower()
         elem_template_lower = elem_template.lower() if elem_template else ''
         elem_name_lower = elem_name.lower() if elem_name else ''
@@ -578,10 +576,9 @@ class ElementSelector:
             elem_keywords_str = ' '.join(elem_keywords_raw)
         elif isinstance(elem_keywords_raw, str):
             try:
-                import json
                 keywords_list = json.loads(elem_keywords_raw)
                 elem_keywords_str = ' '.join(keywords_list)
-            except:
+            except (json.JSONDecodeError, ValueError):
                 elem_keywords_str = elem_keywords_raw
         else:
             elem_keywords_str = str(elem_keywords_raw)

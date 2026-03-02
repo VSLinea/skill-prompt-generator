@@ -81,7 +81,7 @@ class CrossDomainQueryEngine:
                         sampled_elements[domain].append(elem_copy)
                     else:
                         sampled_elements[domain].append(elem)
-                except:
+                except Exception:
                     # 没有变量或采样失败，使用原始元素
                     sampled_elements[domain].append(elem)
 

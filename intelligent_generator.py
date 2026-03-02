@@ -129,7 +129,7 @@ class IntelligentGenerator:
         if row[4]:
             try:
                 keywords = json.loads(row[4])
-            except:
+            except (json.JSONDecodeError, ValueError):
                 pass
 
         return {
@@ -168,7 +168,7 @@ class IntelligentGenerator:
             if row[4]:
                 try:
                     keywords = json.loads(row[4])
-                except:
+                except (json.JSONDecodeError, ValueError):
                     pass
 
             elements.append({
@@ -433,7 +433,7 @@ class IntelligentGenerator:
             if row[4]:
                 try:
                     keywords_data = json.loads(row[4])
-                except:
+                except (json.JSONDecodeError, ValueError):
                     pass
 
             elem = {
